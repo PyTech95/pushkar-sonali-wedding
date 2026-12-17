@@ -77,6 +77,8 @@ html:not(.js) .cover{display:none}
 .bloom{position:absolute;inset:0;width:100%;height:100%;transition:rotate 1.6s cubic-bezier(.2,.6,.2,1),scale 1.6s}.done .bloom{rotate:22deg;scale:1.04}
 .rub{position:absolute;left:50%;top:49.5%;translate:-50% -50%;width:74%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab}.done .rub{display:none}
 .hint,.after{transition:opacity .6s}.after{display:none}.done .hint{display:none}.done .after{display:block;animation:up 1s both .3s}
+.next{padding:13px 30px 13px 32px;background:var(--teal);color:#fff;font-size:19px;margin-top:18px}.next:hover{background:#235756}.next::after{content:"";display:inline-block;width:9px;height:9px;margin:0 0 4px 13px;border:solid;border-width:0 1.6px 1.6px 0;rotate:45deg;animation:nod 1.8s ease-in-out infinite}
+.after a{pointer-events:none}.ready .after a{pointer-events:auto}.cal{display:inline-block;margin-top:14px}
 .link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a9823f88;font-size:16px;color:var(--soft);padding:8px}
 @keyframes up{from{opacity:0;translate:0 14px}}
 
@@ -86,6 +88,7 @@ html:not(.js) .cover{display:none}
 .lw>img{position:absolute;left:0;width:100%;height:auto}
 .flapi{bottom:calc(var(--s)*526)}.pocket{bottom:0;z-index:3;filter:drop-shadow(0 -2px 5px #3b202033)}
 .card{position:relative;z-index:2;width:83%;margin:0 auto;padding:38px 16px 112px;background:linear-gradient(170deg,#fffdf9 0,#fdf3ee 55%,#eef5f2 100%);box-shadow:0 0 0 1px #ecd9cf,0 14px 34px -14px #4a2b3070;transform:translateY(calc((1 - var(--p,1))*78%));line-height:1.45}
+.card.full{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card::before{content:"";position:absolute;inset:8px;border:1px solid #c9a56577;pointer-events:none}
 .card p+p{margin-top:13px}.card strong{display:block;font:500 min(calc(var(--col)*.088),41px)/1.35 var(--script);color:var(--rose)}.card em{font-style:normal;display:block}
 
@@ -150,7 +153,7 @@ html:not(.js) .cover{display:none}
  <p class="up">Three days. Endless celebrations.<br>A lifetime of memories.</p>
  <div class="lotus up"><img class="bloom" src="lotus.webp" alt="" width="656" height="660"><div class="disc" id="disc"><b>1st to 3rd</b><i>February</i><span>2027</span></div><canvas id="foil" aria-hidden="true"></canvas><div class="rub" id="rub"></div></div>
  <div class="hint"><p>Rub the lotus away to see the date</p><button class="link" id="show" type="button">Or show me the date</button></div>
- <div class="after" aria-live="polite"><p id="togo"></p><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pushkar%20weds%20Sonali&amp;dates=20270201/20270204&amp;location=Summit%20by%20the%20Ganges%20Beach%20Resort%2C%20Badrinath%20Marg%2C%20Shivpuri%2C%20Rishikesh%2C%20Uttarakhand&amp;details=Arrival%20from%201%3A00%20pm%20on%201%20February.%20Sagan%20at%204%3A00%20pm." target="_blank" rel="noopener">Add to Google Calendar</a></div>
+ <div class="after"><p id="togo" aria-live="polite"></p><a class="btn next" id="next" href="#letter">See the invitation</a><br><a class="link cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pushkar%20weds%20Sonali&amp;dates=20270201/20270204&amp;location=Summit%20by%20the%20Ganges%20Beach%20Resort%2C%20Badrinath%20Marg%2C%20Shivpuri%2C%20Rishikesh%2C%20Uttarakhand&amp;details=Arrival%20from%201%3A00%20pm%20on%201%20February.%20Sagan%20at%204%3A00%20pm." target="_blank" rel="noopener">Add to Google Calendar</a></div>
 </section>
 
 <section class="letter" id="letter">
@@ -253,19 +256,20 @@ document.querySelectorAll('.wa').forEach(a=>a.href=`https://wa.me/${a.dataset.n}
 
 /* music and moving pictures */
 const song=$('song'),mus=$('mus');let on=true,opened=false;song.volume=.8;
-const sound=()=>{mus.setAttribute('aria-pressed',on);if(on&&opened&&!document.hidden)song.play().catch(()=>{});else song.pause()};
-mus.onclick=()=>{on=!on;sound()};document.addEventListener('visibilitychange',sound);
+const sound=()=>{mus.setAttribute('aria-pressed',on);if(on&&opened&&!document.hidden)song.play().catch(()=>{mus.setAttribute('aria-pressed',false);addEventListener('pointerup',e=>{if(on&&!mus.contains(e.target))sound()},{once:true})});else song.pause()};
+mus.onclick=()=>{on=song.paused;sound()};document.addEventListener('visibilitychange',()=>{sound();if(!document.hidden&&opened)vids.forEach(v=>{const b=v.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)go(v)})});
 const vids=[...document.querySelectorAll('video')],go=v=>{if(calm)return;if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src}v.play().catch(()=>{})};
 const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?(opened&&go(e.target)):e.target.pause()),{rootMargin:'35% 0px'});vids.forEach(v=>vo.observe(v));
 
 /* open the envelope */
 const cover=$('cover'),open=()=>{if(opened)return;opened=true;root.classList.add('open');sound();go($('vh'));setTimeout(()=>{root.classList.remove('shut');burst(46,.5,.45)},calm?0:900);setTimeout(()=>{cover.remove();watch()},calm?60:3300)};
 cover.onclick=open;history.scrollRestoration='manual';scrollTo(0,0);
+const kept=()=>{try{return JSON.parse(sessionStorage.getItem('invite'))}catch(e){}};addEventListener('pagehide',()=>{try{sessionStorage.setItem('invite',JSON.stringify(opened?{y:scrollY,d:root.classList.contains('done')}:null))}catch(e){}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'}),watch=()=>document.querySelectorAll('.up').forEach(e=>io.observe(e));
 
 /* things that follow the scroll */
 const lw=$('lw'),card=lw.querySelector('.card'),tl=$('tl'),node=$('node'),brs=[...document.querySelectorAll('.br')].map(e=>[e,...e.dataset.br.split(',').map(Number)]);let p=0;
-const follow=()=>{const H=innerHeight,r=lw.getBoundingClientRect();if(r.top<H*1.5&&r.bottom>-200){const pocket=r.bottom-lw.offsetWidth*.97;p=Math.max(p,clamp((H*1.02-pocket)/(H*.62)));card.style.setProperty('--p',calm?1:(1-Math.pow(1-p,2)).toFixed(4))}
+const follow=()=>{const H=innerHeight,r=lw.getBoundingClientRect();if(r.top<H*1.5&&r.bottom>-200){const pocket=r.bottom-lw.offsetWidth*.97;p=Math.max(p,clamp((H*1.02-pocket)/(H*.62)));if(r.top<H*.14&&p<1){card.classList.add('full');p=1}card.style.setProperty('--p',calm?1:(1-Math.pow(1-p,2)).toFixed(4))}
  const t=tl.getBoundingClientRect();if(t.top<H&&t.bottom>0){const y=clamp(H*.56-t.top,66,t.height-30);node.style.setProperty('--y',y+'px');node.style.setProperty('--r',y*.22+'deg')}
  for(const[e,x,a,f]of brs){const b=e.parentNode.getBoundingClientRect(),q=clamp((H-b.top)/(H*1.1));if(b.top<H*1.4&&b.top>-H*1.2){e.style.setProperty('--x',((1-q)*x*2)+'%');e.style.setProperty('--a',a+(1-q)*a*2+'deg');e.style.setProperty('--f',f)}}};
 let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;follow()})},{passive:true});addEventListener('resize',follow);follow();
@@ -273,10 +277,11 @@ let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()
 /* rub the lotus away */
 const cv=$('foil'),g=cv.getContext('2d',{willReadFrequently:true}),rub=$('rub'),im=new Image;let last=null,n=0;cv.width=cv.height=656;cv.height=660;
 im.onload=()=>g.drawImage(im,0,0,656,660);im.src='lotus.webp';
-const done=()=>{if(root.classList.contains('done'))return;root.classList.add('done');const r=cv.getBoundingClientRect(),c=$('petals').getBoundingClientRect();burst(64,(r.left+r.width/2-c.left)/c.width,(r.top+r.height/2)/innerHeight)};
+const done=()=>{if(root.classList.contains('done'))return;root.classList.add('done');setTimeout(()=>root.classList.add('ready'),900);const r=cv.getBoundingClientRect(),c=$('petals').getBoundingClientRect();burst(64,(r.left+r.width/2-c.left)/c.width,(r.top+r.height/2)/innerHeight)};
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*656,(e.clientY-r.top)/r.height*660]},wipe=(a,b)=>{g.globalCompositeOperation='destination-out';g.lineCap='round';for(const[w,o]of[[104,.35],[84,.6],[62,1]]){g.globalAlpha=o;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(b[0]+.1,b[1]);g.stroke()}g.globalAlpha=1;
  if(++n%6===0){const d=g.getImageData(158,157,340,340).data;let k=0,m=0;for(let y=8;y<340;y+=17)for(let x=8;x<340;x+=17)if((x-170)**2+(y-170)**2<27000){m++;if(d[(y*340+x)*4+3]<90)k++}if(k/m>.55)done()}};
 rub.onpointerdown=e=>{rub.setPointerCapture(e.pointerId);last=at(e);wipe(last,last)};rub.onpointermove=e=>{if(!last)return;const q=at(e);wipe(last,q);last=q};rub.onpointerup=rub.onpointercancel=()=>last=null;$('show').onclick=done;
+$('next').onclick=e=>{e.preventDefault();$('letter').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};
 const days=Math.ceil((Date.parse('2027-02-01T00:00:00+05:30')-Date.now())/864e5);$('togo').textContent=days>1?`Only ${days} days to go`:days===1?'It begins tomorrow!':days>-3?'The celebrations are on!':'Thank you for celebrating with us';
 
 /* real petals, drifting */
@@ -289,6 +294,8 @@ let sy=0;const step=t=>{const dt=Math.min(.05,(t-lt)/1e3||0);lt=t;const ds=scrol
  for(let j=P.length;j--;){const q=P[j];if(q.k){const d=Math.exp(-dt*1.9);q.vx*=d;q.vy=q.vy*d+46*(1-d)*1.4}q.a+=q.va*dt;q.f+=q.vf*dt;q.x+=(q.vx+Math.sin(q.f)*16)*dt;q.y+=q.vy*dt-ds;if(q.y>H+30||q.y<-90||q.x>W+40||q.x<-40){P.splice(j,1);continue}const im=spr[q.i%spr.length];if(!im)continue;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.scale(q.s,q.s*(.35+.65*Math.abs(Math.cos(q.f*.8))));x.globalAlpha=.92;x.drawImage(im,-32,-im.height/2);x.restore()}
  if(P.length||w)requestAnimationFrame(step);else live=false};
 function run(){if(!live&&!calm){live=true;lt=performance.now();sy=scrollY;requestAnimationFrame(step)}}addEventListener('scroll',()=>{if(want())run()},{passive:true});
+const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&kept();
+if(back){opened=true;root.classList.remove('shut');cover.remove();if(back.d)root.classList.add('done','ready');p=1;card.style.setProperty('--p',1);watch();const to=()=>scrollTo({top:back.y,behavior:'instant'});to();addEventListener('load',to);sound();vids.forEach(v=>{vo.unobserve(v);vo.observe(v)})}
 window.__inv={open,done};
 })();
 </script>
