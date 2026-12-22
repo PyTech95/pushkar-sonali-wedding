@@ -263,7 +263,7 @@ html:not(.js) .cover{display:none}
 </main>
 <canvas id="petals" aria-hidden="true"></canvas>
 <button class="mus" id="mus" type="button" aria-pressed="true" aria-label="Music"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M4 2.5h4v15H4zM12 2.5h4v15h-4z"/><path class="pl" d="M5 2l12 8-12 8z"/></svg></button>
-<audio id="song" src="shehnai.mp3" loop preload="auto"></audio>
+<audio id="song" src="romantic.mp3" loop preload="auto"></audio>
 <script>
 (()=>{const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 /* a guest's own link: add #Sharma-Family to the address */
@@ -272,7 +272,7 @@ if(who&&!/^(top|date|letter|plan|venue|dress|family|rsvp|end)$/.test(who))$('gue
 document.querySelectorAll('.wa').forEach(a=>a.href=`https://wa.me/${a.dataset.n}?text=`+encodeURIComponent(`Namaste!${who?` This is ${who}.`:''} Thank you for the lovely invitation to Pushkar and Sonali's wedding in Rishikesh, 1 to 3 February 2027. `));
 
 /* music and moving pictures */
-const song=$('song'),mus=$('mus');let on=true,opened=false;song.volume=.75;
+const song=$('song'),mus=$('mus');let on=true,opened=false;song.volume=.85;
 const sound=()=>{mus.setAttribute('aria-pressed',on);if(on&&opened&&!document.hidden)song.play().catch(()=>{mus.setAttribute('aria-pressed',false);addEventListener('pointerup',e=>{if(on&&!mus.contains(e.target))sound()},{once:true})});else song.pause()};
 mus.onclick=()=>{on=song.paused;sound()};document.addEventListener('visibilitychange',()=>{sound();if(!document.hidden&&opened)vids.forEach(v=>{const b=v.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)go(v)})});
 const vids=[...document.querySelectorAll('video')],go=v=>{if(calm)return;if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src}v.play().catch(()=>{})};

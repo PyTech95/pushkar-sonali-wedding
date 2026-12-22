@@ -7,4 +7,4 @@ Wedding invitation website. Plain HTML, pictures, one short silent video and one
 - Personal link for a guest: add `#Sharma-Family` to the end of the address and the envelope's tag reads "For Sharma Family".
 - The wedding date is set in `public/index.html` (search for `2027` and `20270201`) and in the share picture `public/share.jpg`.
 - The photo of Pushkar and Sonali is their own (`us-back.webp`, `us.webp`, `us-close.webp`). The guests in the dress colour section and the river view are AI-made.
-- Music: `shehnai.mp3` is an original instrumental made for this site from freely licensed instrument recordings (VCSL and Sonic Pi samples, CC0; GeneralUser GS). To use another track, replace the file.
+- Music: `romantic.mp3` is an original soft instrumental (piano, flute, guitar, strings) made for this site from freely licensed instrument recordings (VCSL, CC0; GeneralUser GS). To use another track, replace the file.
