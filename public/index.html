@@ -9,7 +9,7 @@
 <meta property="og:description" content="Three days of love, laughter and music by the Ganges. 1st to 3rd February 2027, Rishikesh.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pushkar-weds-sonali.onrender.com/">
-<meta property="og:image" content="https://pushkar-weds-sonali.onrender.com/share.jpg">
+<meta property="og:image" content="https://pushkar-weds-sonali.onrender.com/share2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,6 +22,7 @@
 @font-face{font-family:Poppins;font-weight:400;src:url(poppins-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Poppins;font-weight:500;src:url(poppins-latin-500-normal.woff2);font-display:swap}
 @font-face{font-family:Poppins;font-weight:600;src:url(poppins-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Poppins;font-weight:600;src:url(poppins-devanagari-600-normal.woff2);font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 @font-face{font-family:Playfair;font-weight:600;src:url(playfair-display-latin-600-normal.woff2);font-display:swap}
 :root{color-scheme:light;--page:#fffdfb;--ink:#2c1c23;--soft:#5d464f;--rose:#8a1a3f;--teal:#7b1638;--gold:#a9823f;--col:min(100vw,480px);--w:calc(var(--col)*.92);--s:calc(var(--w)/800);--script:Playfair,"Playfair Display",Georgia,serif}
 @media(min-width:700px){:root{--col:min(480px,max(380px,66svh))}}
@@ -101,7 +102,7 @@ html:not(.js) .cover{display:none}
 .card{position:relative;z-index:2;width:83%;margin:0 auto;padding:38px 16px 112px;background:linear-gradient(170deg,#fffdf9 0,#fdf3ee 55%,#eef5f2 100%);box-shadow:0 0 0 1px #ecd9cf,0 14px 34px -14px #4a2b3070;transform:translateY(calc((1 - var(--p,1))*78%));line-height:1.5}
 .card.full{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card::before{content:"";position:absolute;inset:8px;border:1px solid #c9a56577;pointer-events:none}
-.card{font-size:16.5px}.card p+p{margin-top:13px}.card strong{display:block;font:600 min(calc(var(--col)*.088),40px)/1.25 var(--script);color:var(--rose)}.card em{font-style:normal;font-weight:600;display:block}
+.card{font-size:16.5px}.card p+p{margin-top:15px}.card strong{display:block;font:600 min(calc(var(--col)*.088),40px)/1.25 var(--script);color:var(--rose)}.card em{font-style:normal;font-weight:600;display:block;margin-top:5px}.card i,.card b{font-style:normal;white-space:nowrap}.card i{font-weight:400}.card b{font-weight:600}.card .el{font-size:min(16.5px,calc(var(--col)*.0418));margin-inline:-6px}
 
 /* the plan, on a golden thread */
 .plan{padding:150px 0 20px}
@@ -150,13 +151,13 @@ html:not(.js) .cover{display:none}
 <button class="cover" id="cover" type="button" aria-label="Open the invitation">
  <span class="env"><span class="back"></span><span class="glow"></span>
  <img class="T" src="env-t.webp" alt=""><img class="B" src="env-b.webp" alt=""><img class="L" src="env-l.webp" alt=""><img class="R" src="env-r.webp" alt=""><span class="sheen"></span></span>
- <span class="om">Om Ganeshaye Namah</span>
+ <span class="om" lang="sa">ॐ गणेशाय नमः</span>
  <span class="tag"><b id="guest"></b>Tap to open</span>
 </button>
 
 <main class="col">
 <section class="hero" id="top">
- <div class="ht"><p class="bless">Om Ganeshaye Namah</p><p>We celebrate the beautiful union of</p><h1><span>Pushkar &amp;</span><span>Sonali</span></h1><p>Two hearts. One royal beginning.</p></div>
+ <div class="ht"><p class="bless" lang="sa">ॐ गणेशाय नमः</p><p>We celebrate the beautiful union of</p><h1><span>Pushkar &amp;</span><span>Sonali</span></h1><p>Two hearts. One royal beginning.</p></div>
  <div class="us"><img class="ubg" src="us-back.webp" alt="" width="864" height="1152"><i class="cg a"></i><i class="cg b"></i><img class="ufg" src="us.webp" alt="Pushkar and Sonali, smiling and holding hands, in matching maroon and gold" width="864" height="1152"></div>
  <a class="down" href="#date">Scroll down</a>
 </section>
@@ -172,7 +173,7 @@ html:not(.js) .cover{display:none}
 <section class="letter" id="letter">
  <div class="lw" id="lw"><img class="flapi" src="flap.webp" alt="" width="800" height="810">
  <div class="card">
-  <p>With the divine blessings of our beloved elders<em>Late Sh. Harish Chandra Mehta</em><em>Late Smt. Raj Dulari</em></p>
+  <p>With the divine blessings of our beloved elders<em class="el"><b>Late Sh. Harish Chandra Mehta</b> <i>(Dada Ji)</i></em><em class="el"><b>Late Smt. Raj Dulari</b> <i>(Dadi Ji)</i></em><em class="el"><b>Late Sh. Hilol Kumar Bose</b> <i>(Nana Ji)</i></em><em class="el"><b>Late Smt. Basanti Bose</b> <i>(Nani Ji)</i></em></p>
   <p><em>Sh. M. M. Mehta &amp;</em><em>Mrs. Sambita Mehta</em>cordially invite you to the wedding celebrations of their beloved son</p>
   <p><strong>Pushkar</strong></p><p style="margin-top:4px">as he begins his forever with</p><p style="margin-top:4px"><strong>Sonali</strong></p>
   <p>So pack your bags, love is calling! Bring your dancing shoes and join us for three magical days of love, laughter, music and celebrations.</p>
@@ -265,7 +266,7 @@ html:not(.js) .cover{display:none}
 </main>
 <canvas id="petals" aria-hidden="true"></canvas>
 <button class="mus" id="mus" type="button" aria-pressed="true" aria-label="Music"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M4 2.5h4v15H4zM12 2.5h4v15h-4z"/><path class="pl" d="M5 2l12 8-12 8z"/></svg></button>
-<audio id="song" src="romantic.mp3" loop preload="auto"></audio>
+<audio id="song" src="sukoon.mp3" loop preload="auto"></audio>
 <script>
 (()=>{const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 /* a guest's own link: add #Sharma-Family to the address */
